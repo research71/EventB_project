@@ -9,10 +9,10 @@ The paper identifies six critical cases (CS1 to CS6), in which aircraft share a 
 ## Repository structure
 
 ```
-Verif/       Rodin project: contexts, machines, proofs and proof trees
-scenarios/   ProB animation of the Dublin instance (captures, videos)
-TheoryPath/  Rodin project TheoryLanding: mathematical theories (Seq, Time) used by the model
-docs/        Figures used in this README
+Verif/          Rodin project: contexts, machines, proofs and proof trees
+scenarios/      ProB animation of the Dublin instance (captures, videos)
+TheoryLanding/  Rodin project of the mathematical theories (Seq, Time) used by the model
+docs/           Figures used in this README
 ```
 
 ## Model
@@ -59,7 +59,7 @@ The proof trees are stored in the `*.bpr` files of `Verif/` and can be opened in
 
 ## Mathematical theories
 
-The model uses the sequence operators `seq`, `seqSize`, `seqDelete` and `emptySeq` (theory **Seq**), for the landing queue, and the time operators of theory **Time**. Both theories are defined in the Rodin project `TheoryLanding`, stored in the folder `TheoryPath/`, with their proofs, and require the Rodin **Theory plug-in**. The proof files of the model refer to `/TheoryLanding/Seq.tuf` and `/TheoryLanding/Time.tuf`; the project name, given in `TheoryPath/.project`, must therefore remain `TheoryLanding`.
+The model uses the sequence operators `seq`, `seqSize`, `seqDelete` and `emptySeq` (theory **Seq**), for the landing queue, and the time operators of theory **Time**. Both theories are defined in the Rodin project `TheoryLanding`, with their proofs, and require the Rodin **Theory plug-in**. The proof files of the model refer to `/TheoryLanding/Seq.tuf` and `/TheoryLanding/Time.tuf`, so the project must keep the name `TheoryLanding`.
 
 ## Airport instances
 
@@ -83,7 +83,7 @@ The folder `scenarios/` contains the animation of the Dublin instance: the scena
 ## Getting started
 
 1. Install Rodin with the Event-B plug-ins, the ProB plug-in and the Theory plug-in (`Help` > `Install New Software`, Rodin update site).
-2. Import the two projects into the same workspace: `File` > `Import` > `General` > `Existing Projects into Workspace`, then select the `TheoryPath` folder (imported as the project `TheoryLanding`), and repeat with the `Verif` folder.
+2. Import the two projects into the same workspace: `File` > `Import` > `General` > `Existing Projects into Workspace`, then select the `TheoryLanding` folder, and repeat with the `Verif` folder.
 3. If needed, deploy the two theories: right-click on `Seq` and on `Time` in `TheoryLanding` > `Deploy`.
 4. Let Rodin build the project (use `Project` > `Clean` first if the project was already built). The generated files (`*.bcc`, `*.bcm`, `*.bpo`) are not versioned, and the proof files (`*.bpr`, `*.bps`) are applied to the regenerated proof obligations.
 5. To animate an airport, open `M4_Dublin` or `M4_OSLO` with ProB. The animation starts with `SETUP_CONTEXT`, which loads the instance context, followed by `INITIALISATION`.
